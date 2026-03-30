@@ -1,0 +1,86 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\User\\source\\repos\\Judge\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A0FF208D-03DB-4C92-A3FD-8D887715EAA5}|Judge.csproj|c:\\users\\user\\source\\repos\\judge\\data\\cases.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A0FF208D-03DB-4C92-A3FD-8D887715EAA5}|Judge.csproj|solutionrelative:data\\cases.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A0FF208D-03DB-4C92-A3FD-8D887715EAA5}|Judge.csproj|c:\\users\\user\\source\\repos\\judge\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A0FF208D-03DB-4C92-A3FD-8D887715EAA5}|Judge.csproj|solutionrelative:mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A0FF208D-03DB-4C92-A3FD-8D887715EAA5}|Judge.csproj|c:\\users\\user\\source\\repos\\judge\\caseloader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A0FF208D-03DB-4C92-A3FD-8D887715EAA5}|Judge.csproj|solutionrelative:caseloader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A0FF208D-03DB-4C92-A3FD-8D887715EAA5}|Judge.csproj|c:\\users\\user\\source\\repos\\judge\\judge.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{A0FF208D-03DB-4C92-A3FD-8D887715EAA5}|Judge.csproj|solutionrelative:judge.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Judge.csproj",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\Judge\\Judge.csproj",
+              "RelativeDocumentMoniker": "Judge.csproj",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\Judge\\Judge.csproj",
+              "RelativeToolTip": "Judge.csproj",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAgwAwAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-03-24T14:43:50.714Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Caseloader.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\Judge\\Caseloader.cs",
+              "RelativeDocumentMoniker": "Caseloader.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\Judge\\Caseloader.cs",
+              "RelativeToolTip": "Caseloader.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAIwAwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-24T14:24:10.744Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Mainform.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\Judge\\Mainform.cs",
+              "RelativeDocumentMoniker": "Mainform.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\Judge\\Mainform.cs",
+              "RelativeToolTip": "Mainform.cs",
+              "ViewState": "AgIAANIAAAAAAAAAAAAcwNwAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-24T14:21:18.804Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "cases.json",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\Judge\\Data\\cases.json",
+              "RelativeDocumentMoniker": "Data\\cases.json",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\Judge\\Data\\cases.json*",
+              "RelativeToolTip": "Data\\cases.json*",
+              "ViewState": "AgIAAPIFAAAAAAAAAAAAAPoFAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-24T13:58:29.696Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
