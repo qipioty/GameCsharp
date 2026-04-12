@@ -10,6 +10,8 @@ namespace _222Gravity_Bird_Inverse_Flight
         {
             InitializeComponent();
 
+            this.ClientSize = new Size(1000, 600);
+
             this.DoubleBuffered = true;
             this.FormBorderStyle = FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
@@ -19,7 +21,6 @@ namespace _222Gravity_Bird_Inverse_Flight
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            _controller.StartGame();
         }
     }
 }

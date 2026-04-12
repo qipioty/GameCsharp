@@ -14,3 +14,41 @@ C:\Users\User\source\repos\222Gravity Bird Inverse Flight\obj\Debug\net8.0-windo
 C:\Users\User\source\repos\222Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.pdb
 C:\Users\User\source\repos\222Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.genruntimeconfig.cache
 C:\Users\User\source\repos\222Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\ref\222Gravity Bird Inverse Flight.dll
+C:\Users\User\source\repos\Judge\bin\Debug\net8.0-windows\222Gravity Bird Inverse Flight.exe
+C:\Users\User\source\repos\Judge\bin\Debug\net8.0-windows\222Gravity Bird Inverse Flight.deps.json
+C:\Users\User\source\repos\Judge\bin\Debug\net8.0-windows\222Gravity Bird Inverse Flight.runtimeconfig.json
+C:\Users\User\source\repos\Judge\bin\Debug\net8.0-windows\222Gravity Bird Inverse Flight.dll
+C:\Users\User\source\repos\Judge\bin\Debug\net8.0-windows\222Gravity Bird Inverse Flight.pdb
+C:\Users\User\source\repos\Judge\obj\Debug\net8.0-windows\_222Gravity_Bird_Inverse_Flight.Form1.resources
+C:\Users\User\source\repos\Judge\obj\Debug\net8.0-windows\_222Gravity_Bird_Inverse_Flight.Mainform.resources
+C:\Users\User\source\repos\Judge\obj\Debug\net8.0-windows\_222Gravity_Bird_Inverse_Flight.Program.resources
+C:\Users\User\source\repos\Judge\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.csproj.GenerateResource.cache
+C:\Users\User\source\repos\Judge\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\source\repos\Judge\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.AssemblyInfoInputs.cache
+C:\Users\User\source\repos\Judge\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.AssemblyInfo.cs
+C:\Users\User\source\repos\Judge\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.csproj.CoreCompileInputs.cache
+C:\Users\User\source\repos\Judge\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.sourcelink.json
+C:\Users\User\source\repos\Judge\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.dll
+C:\Users\User\source\repos\Judge\obj\Debug\net8.0-windows\refint\222Gravity Bird Inverse Flight.dll
+C:\Users\User\source\repos\Judge\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.pdb
+C:\Users\User\source\repos\Judge\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.genruntimeconfig.cache
+C:\Users\User\source\repos\Judge\obj\Debug\net8.0-windows\ref\222Gravity Bird Inverse Flight.dll
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\bin\Debug\net8.0-windows\222Gravity Bird Inverse Flight.exe
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\bin\Debug\net8.0-windows\222Gravity Bird Inverse Flight.deps.json
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\bin\Debug\net8.0-windows\222Gravity Bird Inverse Flight.runtimeconfig.json
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\bin\Debug\net8.0-windows\222Gravity Bird Inverse Flight.dll
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\bin\Debug\net8.0-windows\222Gravity Bird Inverse Flight.pdb
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\_222Gravity_Bird_Inverse_Flight.Form1.resources
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\_222Gravity_Bird_Inverse_Flight.Mainform.resources
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\_222Gravity_Bird_Inverse_Flight.Program.resources
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.csproj.GenerateResource.cache
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.AssemblyInfoInputs.cache
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.AssemblyInfo.cs
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.csproj.CoreCompileInputs.cache
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.sourcelink.json
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.dll
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\refint\222Gravity Bird Inverse Flight.dll
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.pdb
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\222Gravity Bird Inverse Flight.genruntimeconfig.cache
+C:\Users\User\source\repos\222 Gravity Bird Inverse Flight\obj\Debug\net8.0-windows\ref\222Gravity Bird Inverse Flight.dll

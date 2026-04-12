@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\User\\source\\repos\\222Gravity Bird Inverse Flight\\222Gravity Bird Inverse Flight.csproj",
+      "projectUniqueName": "C:\\Users\\User\\source\\repos\\222 Gravity Bird Inverse Flight\\222Gravity Bird Inverse Flight.csproj",
       "projectName": "222Gravity Bird Inverse Flight",
-      "projectPath": "C:\\Users\\User\\source\\repos\\222Gravity Bird Inverse Flight\\222Gravity Bird Inverse Flight.csproj",
+      "projectPath": "C:\\Users\\User\\source\\repos\\222 Gravity Bird Inverse Flight\\222Gravity Bird Inverse Flight.csproj",
       "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\User\\source\\repos\\222Gravity Bird Inverse Flight\\obj\\",
+      "outputPath": "C:\\Users\\User\\source\\repos\\222 Gravity Bird Inverse Flight\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

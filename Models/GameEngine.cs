@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Drawing;
 
 namespace _222Gravity_Bird_Inverse_Flight.Models
 {
@@ -11,41 +7,58 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
         public const float GravityForce = 0.6f;
         public const float ObstacleSpeed = 5.0f;
         public const int BirdX = 50;
-        public const int BirdSize = 30;
 
+        public const int BirdSize = 70;
+
+        // Состояние игры
         public float BirdY { get; private set; }
         public float BirdVelocityY { get; private set; }
         public bool IsGravityInverted { get; private set; }
         public bool IsGameOver { get; private set; }
+        public bool IsGameStarted { get; set; }
+
+        // Статистика
+        public int Score { get; private set; }
+        public float TimeElapsed { get; private set; }
+
+        // Параметры мира
+        public int GameWidth { get; private set; }
+        public int GameHeight { get; private set; }
         public List<RectangleF> Obstacles { get; private set; }
 
         private Random _random = new Random();
 
-        public GameEngine(float startY)
+        public GameEngine(int width, int height)
         {
-            BirdY = startY;
+            GameWidth = width;
+            GameHeight = height;
             Obstacles = new List<RectangleF>();
             Reset();
         }
 
         public void Reset()
         {
-            BirdY = 200;
+            BirdY = GameHeight / 2;
             BirdVelocityY = 0;
             IsGravityInverted = false;
             IsGameOver = false;
+            Score = 0;
+            TimeElapsed = 0f;
             Obstacles.Clear();
-            GenerateObstacle(800);
+
+            GenerateObstacle(GameWidth);
         }
 
         public void Update()
         {
-            if (IsGameOver) return;
+            if (!IsGameStarted || IsGameOver) return;
+            TimeElapsed += 0.02f;
 
             float currentGravity = IsGravityInverted ? -GravityForce : GravityForce;
             BirdVelocityY += currentGravity;
             BirdY += BirdVelocityY;
 
+            // Движение препятствий
             for (int i = 0; i < Obstacles.Count; i++)
             {
                 var rect = Obstacles[i];
@@ -56,7 +69,9 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
             if (Obstacles.Count > 0 && Obstacles[0].Right < 0)
             {
                 Obstacles.RemoveAt(0);
-                GenerateObstacle(800);
+                Score++;
+
+                GenerateObstacle(GameWidth + 100);
             }
 
             CheckCollisions();
@@ -69,16 +84,20 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
 
         private void GenerateObstacle(float xPos)
         {
-            float height = _random.Next(100, 300);
-            bool isTop = _random.Next(0, 2) == 0;
-            float yPos = isTop ? 0 : 450 - height;
+            float width = 150;
+            float minHeight = 250;
+            float maxHeight = (int)(GameHeight * 0.75);
+            float height = _random.Next((int)minHeight, (int)maxHeight);
 
-            Obstacles.Add(new RectangleF(xPos, yPos, 50, height));
+            bool isTop = _random.Next(0, 2) == 0;
+            float yPos = isTop ? 0 : GameHeight - height;
+
+            Obstacles.Add(new RectangleF(xPos, yPos, width, height));
         }
 
         private void CheckCollisions()
         {
-            if (BirdY < 0 || BirdY > 450 - BirdSize)
+            if (BirdY < 0 || BirdY > GameHeight - BirdSize)
             {
                 IsGameOver = true;
                 return;
