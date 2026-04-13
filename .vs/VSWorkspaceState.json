@@ -1,0 +1,11 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\bin\\Debug",
+    "\\bin\\Release",
+    "\\Controllers",
+    "\\Models"
+  ],
+  "SelectedNode": "\\Controllers\\MainController.cs",
+  "PreviewInSolutionExplorer": false
+}
