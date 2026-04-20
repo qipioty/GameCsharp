@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("222Gravity Bird Inverse Flight")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+21ed27e0311792205bc5a9c822bfbf11c5b6e944")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6b27d90d8b8d83cdfc1761fa1bb6bf89ca538c14")]
 [assembly: System.Reflection.AssemblyProductAttribute("222Gravity Bird Inverse Flight")]
 [assembly: System.Reflection.AssemblyTitleAttribute("222Gravity Bird Inverse Flight")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

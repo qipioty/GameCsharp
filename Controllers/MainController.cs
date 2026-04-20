@@ -75,7 +75,7 @@ namespace _222Gravity_Bird_Inverse_Flight.Controllers
             if (_engine.IsGameOver) DrawGameOver(g);
         }
 
-        private void DrawBackground(Graphics g)
+        private void DrawBackground(Graphics g) 
         {
             using var bgBrush = new LinearGradientBrush(
                 new Rectangle(0, 0, _view.ClientSize.Width, _view.ClientSize.Height),

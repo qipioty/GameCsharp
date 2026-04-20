@@ -1,11 +1,9 @@
 {
   "ExpandedNodes": [
     "",
-    "\\bin\\Debug",
-    "\\bin\\Release",
     "\\Controllers",
     "\\Models"
   ],
-  "SelectedNode": "\\Controllers\\MainController.cs",
+  "SelectedNode": "\\Models\\GameEngine.cs",
   "PreviewInSolutionExplorer": false
 }
