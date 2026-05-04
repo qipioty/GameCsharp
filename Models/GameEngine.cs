@@ -22,8 +22,14 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
         public float TimeElapsed { get; private set; }
         public float CurrentSpeed { get; private set; }
 
+        // === Рекорд ===
+        public int BestScore { get; private set; }
+        public bool IsNewRecord { get; private set; }
+        private const string BestScoreFile = "bestscore.txt";
+
         public int GameWidth { get; private set; }
         public int GameHeight { get; private set; }
+
         public List<RectangleF> Obstacles { get; private set; }
         public List<RectangleF> BottomObstacles { get; private set; }
         public List<PointF> Bonuses { get; private set; }
@@ -33,12 +39,11 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
         private float _bonusTimer = 0f;
         private const float BonusEffectDuration = 5.0f;
 
-        // Метаданные препятствий
-        private List<float> _obstacleBaseHeight = new List<float>();
-        private List<float> _obstacleAmplitude = new List<float>();
-        private List<float> _obstaclePhase = new List<float>();
-        private List<bool> _obstacleIsPair = new List<bool>();
-        private List<bool> _obstacleIsTop = new List<bool>();
+        private List<float> _obstacleBaseHeight = new();
+        private List<float> _obstacleAmplitude = new();
+        private List<float> _obstaclePhase = new();
+        private List<bool> _obstacleIsPair = new();
+        private List<bool> _obstacleIsTop = new();
 
         private Random _random = new Random();
 
@@ -50,6 +55,7 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
             BottomObstacles = new List<RectangleF>();
             Bonuses = new List<PointF>();
             BonusTypes = new List<bool>();
+            LoadBestScore();
             Reset();
         }
 
@@ -59,6 +65,7 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
             BirdVelocityY = 0;
             IsGravityInverted = false;
             IsGameOver = false;
+            IsNewRecord = false;
             Score = 0;
             TimeElapsed = 0f;
             CurrentSpeed = InitialObstacleSpeed;
@@ -82,9 +89,9 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
         public void Update()
         {
             if (!IsGameStarted || IsGameOver) return;
+
             TimeElapsed += 0.02f;
 
-            // Ускорение со временем
             CurrentSpeed = Math.Min(
                 InitialObstacleSpeed + TimeElapsed * SpeedIncreaseRate * 60f,
                 MaxObstacleSpeed);
@@ -93,7 +100,6 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
             BirdVelocityY += currentGravity;
             BirdY += BirdVelocityY;
 
-            // Обновляем препятствия
             for (int i = 0; i < Obstacles.Count; i++)
             {
                 var rect = Obstacles[i];
@@ -101,15 +107,12 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
 
                 if (!_obstacleIsPair[i])
                 {
-                    // Одиночное — синусоида меняет высоту
                     float wave = (float)Math.Sin(_obstaclePhase[i] + TimeElapsed * 5f);
                     float newHeight = _obstacleBaseHeight[i] + _obstacleAmplitude[i] * wave;
                     newHeight = Math.Max(newHeight, 30f);
                     newHeight = Math.Min(newHeight, GameHeight * 0.75f);
-
                     rect.Height = newHeight;
 
-                    // Нижнее одиночное — двигаем Y так, чтобы нижний край прилипал к полу
                     if (!_obstacleIsTop[i])
                         rect.Y = GameHeight - newHeight;
                 }
@@ -117,7 +120,6 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
                 Obstacles[i] = rect;
             }
 
-            // Нижние парные — только X
             for (int i = 0; i < BottomObstacles.Count; i++)
             {
                 var r = BottomObstacles[i];
@@ -128,7 +130,6 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
                 }
             }
 
-            // Бонусы
             for (int i = Bonuses.Count - 1; i >= 0; i--)
             {
                 var b = Bonuses[i];
@@ -169,11 +170,34 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
             IsGravityInverted = !IsGravityInverted;
         }
 
+        /// <summary>
+        /// Вызывается из контроллера ровно один раз при смерти птицы.
+        /// </summary>
+        public void TrySaveBestScore()
+        {
+            if (Score > BestScore)
+            {
+                BestScore = Score;
+                IsNewRecord = true;
+                try { File.WriteAllText(BestScoreFile, BestScore.ToString()); }
+                catch { }
+            }
+        }
+
+        private void LoadBestScore()
+        {
+            try
+            {
+                if (File.Exists(BestScoreFile))
+                    BestScore = int.Parse(File.ReadAllText(BestScoreFile).Trim());
+            }
+            catch { BestScore = 0; }
+        }
+
         private void GenerateObstacle(float xPos)
         {
             float width = 60;
             bool isPair = _random.Next(0, 3) == 0;
-
             float phase = (float)(_random.NextDouble() * Math.PI * 2);
 
             if (isPair)
@@ -184,7 +208,6 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
                 Obstacles.Add(new RectangleF(xPos, 0, width, topHeight));
                 BottomObstacles.Add(new RectangleF(xPos, GameHeight - botHeight, width, botHeight));
 
-                // Парные — амплитуда 0, не двигаются
                 _obstacleBaseHeight.Add(topHeight);
                 _obstacleAmplitude.Add(0f);
                 _obstaclePhase.Add(0f);
@@ -198,8 +221,6 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
                 float baseHeight = _random.Next((int)minHeight, (int)maxHeight);
                 bool isTop = _random.Next(0, 2) == 0;
                 float yPos = isTop ? 0 : GameHeight - baseHeight;
-
-                // Амплитуда — до 25% от базовой высоты, не менее 30px
                 float amplitude = 30f + _random.Next(0, (int)(baseHeight * 0.25f));
 
                 Obstacles.Add(new RectangleF(xPos, yPos, width, baseHeight));
@@ -233,22 +254,10 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
             RectangleF birdRect = new RectangleF(BirdX, BirdY, currentSize, currentSize);
 
             foreach (var obs in Obstacles)
-            {
-                if (birdRect.IntersectsWith(obs))
-                {
-                    IsGameOver = true;
-                    return;
-                }
-            }
+                if (birdRect.IntersectsWith(obs)) { IsGameOver = true; return; }
 
             foreach (var obs in BottomObstacles)
-            {
-                if (obs != RectangleF.Empty && birdRect.IntersectsWith(obs))
-                {
-                    IsGameOver = true;
-                    return;
-                }
-            }
+                if (obs != RectangleF.Empty && birdRect.IntersectsWith(obs)) { IsGameOver = true; return; }
 
             for (int i = Bonuses.Count - 1; i >= 0; i--)
             {

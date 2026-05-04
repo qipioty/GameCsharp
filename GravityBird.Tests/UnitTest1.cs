@@ -17,7 +17,7 @@ namespace GameEngine.Tests
             _engine.IsGameStarted = true;
         }
 
-        // ── Reset / инициализация ────────────────────────────────────────
+        // ── Reset / инициализация 
 
         [Test]
         public void Reset_BirdStartsInMiddle()
@@ -50,7 +50,7 @@ namespace GameEngine.Tests
             Assert.That(_engine.IsGravityInverted, Is.False);
         }
 
-        // ── FlipGravity ──────────────────────────────────────────────────
+        // ── FlipGravity 
 
         [Test]
         public void FlipGravity_TogglesIsGravityInverted()
@@ -67,7 +67,7 @@ namespace GameEngine.Tests
             Assert.That(_engine.IsGravityInverted, Is.False);
         }
 
-        // ── Update — физика ──────────────────────────────────────────────
+        // ── Update — физика 
 
         [Test]
         public void Update_NormalGravity_BirdFallsDown()
@@ -110,7 +110,7 @@ namespace GameEngine.Tests
                     _222Gravity_Bird_Inverse_Flight.Models.GameEngine.MaxObstacleSpeed));
         }
 
-        // ── Столкновения / GameOver ──────────────────────────────────────
+        // ── Столкновения / GameOver 
 
         [Test]
         public void Update_BirdHitsFloor_GameOver()
@@ -149,7 +149,7 @@ namespace GameEngine.Tests
             Assert.That(_engine.TimeElapsed, Is.EqualTo(timeAfterDeath));
         }
 
-        // ── Препятствия ──────────────────────────────────────────────────
+        // ── Препятствия 
 
         [Test]
         public void Obstacles_NotEmptyAfterReset()
@@ -165,7 +165,7 @@ namespace GameEngine.Tests
             Assert.That(_engine.Obstacles[0].X, Is.LessThan(startX));
         }
 
-        // ── IsGameStarted ────────────────────────────────────────────────
+        // ── IsGameStarted 
 
         [Test]
         public void Update_WhenNotStarted_TimeDoesNotIncrease()
