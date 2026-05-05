@@ -13,7 +13,9 @@ namespace _222Gravity_Bird_Inverse_Flight
     {
         private readonly GameEngine _engine;
         private readonly MainController _controller;
-        private readonly Image? _birdImage;
+
+        // Угол крыла для анимации (в радианах, меняется каждый кадр)
+        private float _wingAngle = 0f;
 
         public Form1()
         {
@@ -27,9 +29,6 @@ namespace _222Gravity_Bird_Inverse_Flight
             // View создаёт Model и передаёт её в Controller
             _engine = new GameEngine(this.ClientSize.Width, this.ClientSize.Height);
             _controller = new MainController(this, _engine);
-
-            try { _birdImage = Image.FromFile("eagle.png"); }
-            catch { _birdImage = null; }
 
             this.Paint += OnPaint;
         }
@@ -52,11 +51,16 @@ namespace _222Gravity_Bird_Inverse_Flight
 
             DrawObstacles(g);
             DrawBonuses(g);
+
+            // Крыло машет только когда игра идёт
+            if (!_engine.IsPaused && !_engine.IsGameOver)
+                _wingAngle += 0.25f;
+
             DrawBird(g);
             DrawInterface(g);
 
-            if (_engine.IsGameOver)
-                DrawGameOver(g);
+            if (_engine.IsPaused) DrawPause(g);
+            if (_engine.IsGameOver) DrawGameOver(g);
         }
 
         // ─────────────────────────────────────────────
@@ -149,19 +153,50 @@ namespace _222Gravity_Bird_Inverse_Flight
         }
 
         // ─────────────────────────────────────────────
-        // Птица
+        // Птица: овал + клюв + одно машущее крыло
         // ─────────────────────────────────────────────
         private void DrawBird(Graphics g)
         {
-            float currentSize = GameEngine.BirdSize * _engine.BirdSizeMultiplier;
+            float s = GameEngine.BirdSize * _engine.BirdSizeMultiplier;
+            float bx = GameEngine.BirdX;
+            float by = _engine.BirdY;
 
-            if (_birdImage != null)
-                g.DrawImage(_birdImage, GameEngine.BirdX, _engine.BirdY, currentSize, currentSize);
-            else
+            float cx = bx + s * 0.5f;
+            float cy = by + s * 0.42f;
+
+            // ── Тело — жёлтый овал (рисуем ПЕРВЫМ) ──
+            g.FillEllipse(Brushes.Gold, bx, by, s, s * 0.75f);
+            g.DrawEllipse(Pens.DarkOrange, bx, by, s, s * 0.75f);
+
+            // ── Крыло — по центру тела по вертикали ──
+            float wingW = s * 0.65f;
+            float wingHMax = s * 0.30f;
+            float wingH = wingHMax * (0.35f + 0.65f * Math.Abs((float)Math.Sin(_wingAngle)));
+
+            float wingX = bx + s * 0.5f - wingW / 2;        // по центру горизонтально
+            float wingY = by + s * 0.375f - wingH / 2;       // по центру тела вертикально
+
+            g.FillEllipse(new SolidBrush(Color.Peru), wingX, wingY, wingW, wingH);
+            g.DrawEllipse(new Pen(Color.SaddleBrown, 1.2f), wingX, wingY, wingW, wingH);
+
+            // ── Глаз ──
+            float er = s * 0.07f;
+            float ex = cx + s * 0.18f;
+            float ey = by + s * 0.20f;
+            g.FillEllipse(Brushes.Black, ex - er, ey - er, er * 2, er * 2);
+            g.FillEllipse(Brushes.White, ex - er * 0.3f, ey - er * 0.7f, er * 0.6f, er * 0.6f);
+
+            // ── Клюв ──
+            float beakX = bx + s;
+            float beakY = by + s * 0.30f;
+            PointF[] beak =
             {
-                g.FillEllipse(Brushes.Gold, GameEngine.BirdX, _engine.BirdY, currentSize, currentSize);
-                g.DrawEllipse(Pens.Black, GameEngine.BirdX, _engine.BirdY, currentSize, currentSize);
-            }
+                new PointF(beakX,             beakY),
+                new PointF(beakX + s * 0.22f, beakY + s * 0.07f),
+                new PointF(beakX,             beakY + s * 0.14f),
+            };
+            g.FillPolygon(new SolidBrush(Color.Orange), beak);
+            g.DrawPolygon(new Pen(Color.DarkOrange, 1f), beak);
         }
 
         // ─────────────────────────────────────────────
@@ -179,6 +214,10 @@ namespace _222Gravity_Bird_Inverse_Flight
             if (_engine.BestScore > 0)
                 g.DrawString($"РЕКОРД: {_engine.BestScore}", uiFont, Brushes.Gold, rightX, 70);
 
+            // Подсказка паузы
+            using Font hintFont = new Font("Consolas", 10, FontStyle.Regular);
+            g.DrawString("ESC — пауза", hintFont, Brushes.Black, rightX, 98);
+
             if (_engine.BirdSizeMultiplier != 1.0f)
             {
                 string effectText = _engine.BirdSizeMultiplier > 1f ? "БОЛЬШОЙ!" : "МАЛЕНЬКИЙ!";
@@ -186,6 +225,31 @@ namespace _222Gravity_Bird_Inverse_Flight
                 using Font effectFont = new Font("Segoe UI", 16, FontStyle.Bold);
                 g.DrawString(effectText, effectFont, new SolidBrush(effectColor), 20, 20);
             }
+        }
+
+        // ─────────────────────────────────────────────
+        // Экран паузы
+        // ─────────────────────────────────────────────
+        private void DrawPause(Graphics g)
+        {
+            // Полупрозрачное затемнение
+            g.FillRectangle(new SolidBrush(Color.FromArgb(140, Color.Black)),
+                0, 0, ClientSize.Width, ClientSize.Height);
+
+            using Font pauseFont = new Font("Segoe UI", 40, FontStyle.Bold);
+            using Font subFont = new Font("Segoe UI", 16, FontStyle.Regular);
+
+            string title = "ПАУЗА";
+            string hint = "Нажмите ESC чтобы продолжить";
+
+            SizeF titleSize = g.MeasureString(title, pauseFont);
+            SizeF hintSize = g.MeasureString(hint, subFont);
+
+            float cx = ClientSize.Width / 2f;
+            float cy = ClientSize.Height / 2f;
+
+            g.DrawString(title, pauseFont, Brushes.White, cx - titleSize.Width / 2, cy - 50);
+            g.DrawString(hint, subFont, Brushes.LightGray, cx - hintSize.Width / 2, cy + 30);
         }
 
         // ─────────────────────────────────────────────

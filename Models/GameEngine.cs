@@ -17,6 +17,7 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
         public bool IsGravityInverted { get; private set; }
         public bool IsGameOver { get; private set; }
         public bool IsGameStarted { get; set; }
+        public bool IsPaused { get; private set; }
 
         public int Score { get; private set; }
         public float TimeElapsed { get; private set; }
@@ -66,6 +67,7 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
             IsGravityInverted = false;
             IsGameOver = false;
             IsNewRecord = false;
+            IsPaused = false;
             Score = 0;
             TimeElapsed = 0f;
             CurrentSpeed = InitialObstacleSpeed;
@@ -88,7 +90,7 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
 
         public void Update()
         {
-            if (!IsGameStarted || IsGameOver) return;
+            if (!IsGameStarted || IsGameOver || IsPaused) return;
 
             TimeElapsed += 0.02f;
 
@@ -168,6 +170,15 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
         public void FlipGravity()
         {
             IsGravityInverted = !IsGravityInverted;
+        }
+
+        /// <summary>
+        /// Переключает паузу. Пауза доступна только во время активной игры.
+        /// </summary>
+        public void TogglePause()
+        {
+            if (!IsGameStarted || IsGameOver) return;
+            IsPaused = !IsPaused;
         }
 
         /// <summary>

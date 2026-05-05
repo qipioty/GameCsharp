@@ -57,6 +57,14 @@ namespace _222Gravity_Bird_Inverse_Flight.Controllers
                 return;
             }
 
+            if (e.KeyCode == Keys.Escape)
+            {
+                _engine.TogglePause();
+                return;
+            }
+
+            if (_engine.IsPaused) return;
+
             if (e.KeyCode == Keys.Space)
             {
                 if (_engine.IsGameOver) StartGame();
