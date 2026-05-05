@@ -23,7 +23,6 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
         public float TimeElapsed { get; private set; }
         public float CurrentSpeed { get; private set; }
 
-        // === Рекорд ===
         public int BestScore { get; private set; }
         public bool IsNewRecord { get; private set; }
         private const string BestScoreFile = "bestscore.txt";
@@ -172,18 +171,12 @@ namespace _222Gravity_Bird_Inverse_Flight.Models
             IsGravityInverted = !IsGravityInverted;
         }
 
-        /// <summary>
-        /// Переключает паузу. Пауза доступна только во время активной игры.
-        /// </summary>
         public void TogglePause()
         {
             if (!IsGameStarted || IsGameOver) return;
             IsPaused = !IsPaused;
         }
 
-        /// <summary>
-        /// Вызывается из контроллера ровно один раз при смерти птицы.
-        /// </summary>
         public void TrySaveBestScore()
         {
             if (Score > BestScore)

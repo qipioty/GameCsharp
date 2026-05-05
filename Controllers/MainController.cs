@@ -2,10 +2,6 @@
 
 namespace _222Gravity_Bird_Inverse_Flight.Controllers
 {
-    /// <summary>
-    /// Controller: обрабатывает ввод и тик таймера.
-    /// НЕ содержит никакой логики отрисовки — только вызывает Model и View.
-    /// </summary>
     public class MainController
     {
         private readonly GameEngine _engine;
@@ -38,14 +34,12 @@ namespace _222Gravity_Bird_Inverse_Flight.Controllers
         {
             _engine.Update();
 
-            // Сохраняем рекорд ровно один раз при смерти
             if (_engine.IsGameOver && !_recordSaved)
             {
                 _engine.TrySaveBestScore();
                 _recordSaved = true;
             }
 
-            // Просим View перерисоваться
             _view.Invalidate();
         }
 

@@ -4,17 +4,10 @@ using System.Drawing.Drawing2D;
 
 namespace _222Gravity_Bird_Inverse_Flight
 {
-    /// <summary>
-    /// View: отвечает за ВСЮ отрисовку игры.
-    /// Читает состояние из GameEngine (Model) и рендерит его.
-    /// Не содержит игровой логики.
-    /// </summary>
     public partial class Form1 : Form
     {
         private readonly GameEngine _engine;
         private readonly MainController _controller;
-
-        // Угол крыла для анимации (в радианах, меняется каждый кадр)
         private float _wingAngle = 0f;
 
         public Form1()
@@ -26,16 +19,12 @@ namespace _222Gravity_Bird_Inverse_Flight
             this.FormBorderStyle = FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
 
-            // View создаёт Model и передаёт её в Controller
             _engine = new GameEngine(this.ClientSize.Width, this.ClientSize.Height);
             _controller = new MainController(this, _engine);
 
             this.Paint += OnPaint;
         }
 
-        // ─────────────────────────────────────────────
-        // Главный обработчик Paint — точка входа в отрисовку
-        // ─────────────────────────────────────────────
         private void OnPaint(object? sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
@@ -52,7 +41,6 @@ namespace _222Gravity_Bird_Inverse_Flight
             DrawObstacles(g);
             DrawBonuses(g);
 
-            // Крыло машет только когда игра идёт
             if (!_engine.IsPaused && !_engine.IsGameOver)
                 _wingAngle += 0.25f;
 
@@ -63,9 +51,6 @@ namespace _222Gravity_Bird_Inverse_Flight
             if (_engine.IsGameOver) DrawGameOver(g);
         }
 
-        // ─────────────────────────────────────────────
-        // Фон
-        // ─────────────────────────────────────────────
         private void DrawBackground(Graphics g)
         {
             using var bgBrush = new LinearGradientBrush(
@@ -89,9 +74,6 @@ namespace _222Gravity_Bird_Inverse_Flight
             g.FillEllipse(brush, x + size * 0.6f, y, size * 0.5f, size * 0.5f);
         }
 
-        // ─────────────────────────────────────────────
-        // Препятствия
-        // ─────────────────────────────────────────────
         private void DrawObstacles(Graphics g)
         {
             foreach (var obs in _engine.Obstacles)
@@ -126,9 +108,6 @@ namespace _222Gravity_Bird_Inverse_Flight
             g.DrawRectangle(new Pen(Color.FromArgb(30, 80, 10), 1), Rectangle.Round(rect));
         }
 
-        // ─────────────────────────────────────────────
-        // Бонусы
-        // ─────────────────────────────────────────────
         private void DrawBonuses(Graphics g)
         {
             for (int i = 0; i < _engine.Bonuses.Count; i++)
@@ -152,9 +131,6 @@ namespace _222Gravity_Bird_Inverse_Flight
             }
         }
 
-        // ─────────────────────────────────────────────
-        // Птица: овал + клюв + одно машущее крыло
-        // ─────────────────────────────────────────────
         private void DrawBird(Graphics g)
         {
             float s = GameEngine.BirdSize * _engine.BirdSizeMultiplier;
@@ -164,29 +140,27 @@ namespace _222Gravity_Bird_Inverse_Flight
             float cx = bx + s * 0.5f;
             float cy = by + s * 0.42f;
 
-            // ── Тело — жёлтый овал (рисуем ПЕРВЫМ) ──
             g.FillEllipse(Brushes.Gold, bx, by, s, s * 0.75f);
             g.DrawEllipse(Pens.DarkOrange, bx, by, s, s * 0.75f);
 
-            // ── Крыло — по центру тела по вертикали ──
             float wingW = s * 0.65f;
             float wingHMax = s * 0.30f;
             float wingH = wingHMax * (0.35f + 0.65f * Math.Abs((float)Math.Sin(_wingAngle)));
 
-            float wingX = bx + s * 0.5f - wingW / 2;        // по центру горизонтально
-            float wingY = by + s * 0.375f - wingH / 2;       // по центру тела вертикально
+            float wingX = bx + s * 0.5f - wingW / 2;       
+            float wingY = by + s * 0.375f - wingH / 2
 
             g.FillEllipse(new SolidBrush(Color.Peru), wingX, wingY, wingW, wingH);
             g.DrawEllipse(new Pen(Color.SaddleBrown, 1.2f), wingX, wingY, wingW, wingH);
 
-            // ── Глаз ──
+            // Глаз 
             float er = s * 0.07f;
             float ex = cx + s * 0.18f;
             float ey = by + s * 0.20f;
             g.FillEllipse(Brushes.Black, ex - er, ey - er, er * 2, er * 2);
             g.FillEllipse(Brushes.White, ex - er * 0.3f, ey - er * 0.7f, er * 0.6f, er * 0.6f);
 
-            // ── Клюв ──
+            // Клюв 
             float beakX = bx + s;
             float beakY = by + s * 0.30f;
             PointF[] beak =
@@ -199,9 +173,6 @@ namespace _222Gravity_Bird_Inverse_Flight
             g.DrawPolygon(new Pen(Color.DarkOrange, 1f), beak);
         }
 
-        // ─────────────────────────────────────────────
-        // HUD / интерфейс во время игры
-        // ─────────────────────────────────────────────
         private void DrawInterface(Graphics g)
         {
             using Font uiFont = new Font("Consolas", 14, FontStyle.Bold);
@@ -214,7 +185,6 @@ namespace _222Gravity_Bird_Inverse_Flight
             if (_engine.BestScore > 0)
                 g.DrawString($"РЕКОРД: {_engine.BestScore}", uiFont, Brushes.Gold, rightX, 70);
 
-            // Подсказка паузы
             using Font hintFont = new Font("Consolas", 10, FontStyle.Regular);
             g.DrawString("ESC — пауза", hintFont, Brushes.Black, rightX, 98);
 
@@ -227,12 +197,8 @@ namespace _222Gravity_Bird_Inverse_Flight
             }
         }
 
-        // ─────────────────────────────────────────────
-        // Экран паузы
-        // ─────────────────────────────────────────────
         private void DrawPause(Graphics g)
         {
-            // Полупрозрачное затемнение
             g.FillRectangle(new SolidBrush(Color.FromArgb(140, Color.Black)),
                 0, 0, ClientSize.Width, ClientSize.Height);
 
@@ -252,9 +218,6 @@ namespace _222Gravity_Bird_Inverse_Flight
             g.DrawString(hint, subFont, Brushes.LightGray, cx - hintSize.Width / 2, cy + 30);
         }
 
-        // ─────────────────────────────────────────────
-        // Главное меню
-        // ─────────────────────────────────────────────
         private void DrawMenu(Graphics g)
         {
             using Font titleFont = new Font("Segoe UI", 36, FontStyle.Bold);
@@ -285,9 +248,6 @@ namespace _222Gravity_Bird_Inverse_Flight
             }
         }
 
-        // ─────────────────────────────────────────────
-        // Экран "Игра окончена"
-        // ─────────────────────────────────────────────
         private void DrawGameOver(Graphics g)
         {
             g.FillRectangle(new SolidBrush(Color.FromArgb(150, Color.Black)),
